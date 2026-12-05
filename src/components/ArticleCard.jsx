@@ -1,0 +1,6 @@
+import { Bookmark, ArrowUpRight, CalendarDays } from 'lucide-react';
+import { Link } from 'react-router-dom';
+export function formatDate(value) { return value ? new Intl.DateTimeFormat('uk-UA', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(value)) : 'Дата невідома'; }
+export default function ArticleCard({ article, saved, onToggle }) {
+  return <article className="article-card"><Link className="article-image" to={`/article/${article.id}`}><img src={article.image_url || 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=900&q=80'} alt="" loading="lazy" /><span className="image-tag">{article.news_site || 'SPACE NEWS'}</span></Link><div className="article-body"><div className="article-meta"><span><CalendarDays size={13} />{formatDate(article.published_at)}</span><button className={`bookmark-button ${saved ? 'saved' : ''}`} aria-label={saved ? 'Прибрати із закладок' : 'Додати в закладки'} onClick={() => onToggle(article)}><Bookmark size={17} fill={saved ? 'currentColor' : 'none'} /></button></div><h3><Link to={`/article/${article.id}`}>{article.title}</Link></h3><p>{article.summary || 'Відкрий матеріал, щоб дізнатися більше.'}</p><Link className="read-link" to={`/article/${article.id}`}>ЧИТАТИ МАТЕРІАЛ <ArrowUpRight size={14} /></Link></div></article>;
+}

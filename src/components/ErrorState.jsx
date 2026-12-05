@@ -1,2 +1,0 @@
-import { RefreshCw, Satellite } from 'lucide-react';
-export default function ErrorState({ message, onRetry }) { return <div className="state-card"><div className="state-icon error-icon"><Satellite size={23} /></div><h3>Сигнал втрачено</h3><p>{message || 'Не вдалося отримати дані. Перевір з’єднання та спробуй знову.'}</p><button className="button button-secondary" onClick={onRetry}><RefreshCw size={15} /> Спробувати ще</button></div>; }

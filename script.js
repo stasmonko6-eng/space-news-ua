@@ -1,18 +1,10 @@
-// Адреса API і скільки новин показуємо на одній сторінці
 const API = "https://api.spaceflightnewsapi.net/v4/";
 const PAGE_SIZE = 9;
-
-// Яка зараз сторінка сайту (береться з data-page у <body>)
 const pageName = document.body.dataset.page;
-
-// Змінні, які змінюються під час роботи
 let currentPage = 1;
 let totalCount = 0;
 let items = [];
 let searchText = "";
-
-// ---------- Закладки (localStorage) ----------
-
 function getSaved() {
   const data = localStorage.getItem("saved-news");
   if (data) {
@@ -35,7 +27,6 @@ function isSaved(id, kind) {
   return false;
 }
 
-// Додати або прибрати закладку
 function toggleSave(id) {
   let list = getSaved();
 
@@ -53,12 +44,9 @@ function toggleSave(id) {
   }
 
   setSaved(list);
-  showNews(); // перемальовуємо картки, щоб змінився напис кнопки
+  showNews();
 }
 
-// ---------- Допоміжні функції ----------
-
-// Щоб текст з API не зламав сторінку
 function clean(text) {
   if (!text) return "";
   return text
@@ -72,14 +60,10 @@ function formatDate(dateString) {
   const date = new Date(dateString);
   return date.toLocaleDateString("uk-UA");
 }
-
-// ---------- Новини, блоги, звіти ----------
-
 async function loadNews() {
   const message = document.getElementById("message");
   message.textContent = "Завантаження...";
 
-  // Складаємо адресу запиту
   let url = API + pageName + "/?limit=" + PAGE_SIZE;
   url += "&offset=" + (currentPage - 1) * PAGE_SIZE;
   url += "&ordering=-published_at";
@@ -133,7 +117,6 @@ function showNews() {
 
   container.innerHTML = html;
 
-  // Оновлюємо кнопки сторінок
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
   document.getElementById("page-info").textContent =
     "Сторінка " + currentPage + " з " + totalPages;
@@ -150,7 +133,6 @@ function setupFeedPage() {
     loadNews();
   };
 
-  // Пошук і по натисканню Enter
   searchInput.onkeydown = function (event) {
     if (event.key === "Enter") {
       document.getElementById("search-btn").click();
@@ -172,7 +154,6 @@ function setupFeedPage() {
   loadNews();
 }
 
-// ---------- Сторінка закладок ----------
 
 function showSaved() {
   const container = document.getElementById("saved-list");
@@ -220,7 +201,6 @@ function removeSaved(index) {
   showSaved();
 }
 
-// ---------- Запуск ----------
 
 if (pageName === "saved") {
   showSaved();

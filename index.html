@@ -1,46 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Новини — Орбіта</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-page="articles">
-
-  <header class="header">
-    <h2 class="logo"> Орбіта</h2>
-    <nav>
-      <a href="index.html" class="active">Новини</a>
-      <a href="blogs.html">Блоги</a>
-      <a href="reports.html">Звіти</a>
-      <a href="saved.html">Закладки</a>
-    </nav>
-  </header>
-
-  <main>
-    <h1>Останні новини космосу</h1>
-    <p class="subtitle">Свіжі статті з космічної індустрії.</p>
-
-    <div class="search-box">
-      <input type="text" id="search" placeholder="Пошук...">
-      <button id="search-btn">Шукати</button>
-    </div>
-
-    <p id="message"></p>
-    <div id="news-list" class="grid"></div>
-
-    <div class="pagination">
-      <button id="prev">← Назад</button>
-      <span id="page-info"></span>
-      <button id="next">Далі →</button>
-    </div>
-  </main>
-
-  <footer class="footer">
-    <p>Новини космосу · Дані: Spaceflight News API · Монько Станіслав, 1П-24</p>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Орбіта — космічні новини</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
